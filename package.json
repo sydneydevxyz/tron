@@ -19,11 +19,11 @@
     "axios": "^1.7.7",
     "dotenv": "^16.4.5",
     "express": "^4.21.1",
+    "javascript-obfuscator": "^4.1.1",
     "telegraf": "^4.16.3",
     "tronweb": "^6.0.0"
   },
   "devDependencies": {
-    "esbuild": "^0.24.0",
-    "javascript-obfuscator": "^4.1.1"
+    "esbuild": "^0.24.0"
   }
 }
