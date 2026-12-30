@@ -12,7 +12,7 @@
     "dev": "node build.js && node start.js"
   },
   "engines": {
-    "node": ">=20 <21"
+    "node": ">=20 <23"
   },
   "dependencies": {
     "@tronweb3/tronwallet-adapters": "^1.2.0",
