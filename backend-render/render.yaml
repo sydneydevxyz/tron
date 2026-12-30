@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tron-eligibility-api
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev
+    startCommand: node start.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.1
+      - key: STATE_PATH
+        value: /data/state.json
+    disk:
+      name: state
+      mountPath: /data
+      sizeGB: 1

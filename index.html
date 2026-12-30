@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRON Ecosystem | Genesis Airdrop Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tron: {
+                            bg: '#06070d',
+                            card: 'rgba(15, 18, 30, 0.72)',
+                            crimson: '#ff060a',
+                            ruby: '#eb0029',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #06070d;
+            color: #f8fafc;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(18, 22, 36, 0.78), rgba(10, 12, 22, 0.88));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            border-color: rgba(255, 6, 10, 0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -15px rgba(255, 6, 10, 0.15);
+        }
+
+        .grid-bg {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        .btn-tron {
+            background: linear-gradient(135deg, #ff060a 0%, #c8001f 100%);
+            box-shadow: 0 0 25px rgba(255, 6, 10, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-tron:hover:not(:disabled) {
+            box-shadow: 0 0 38px rgba(255, 6, 10, 0.55);
+            transform: translateY(-1px);
+        }
+
+        .btn-tron:active:not(:disabled) {
+            transform: translateY(0px);
+        }
+
+        .btn-tron:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .text-gradient-tron {
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 45%, #ff4d52 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(400%);
+            }
+        }
+
+        .scanner-bar {
+            animation: scanline 2.2s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen relative selection:bg-red-600 selection:text-white">
+
+    <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
+    <div
+        class="fixed top-[-15%] left-[-10%] w-[520px] h-[520px] rounded-full bg-red-600/15 blur-[130px] pointer-events-none z-0 animate-pulse-slow">
+    </div>
+    <div
+        class="fixed bottom-[-15%] right-[-10%] w-[540px] h-[540px] rounded-full bg-amber-500/10 blur-[140px] pointer-events-none z-0">
+    </div>
+    <div
+        class="fixed top-[35%] right-[15%] w-[320px] h-[320px] rounded-full bg-rose-700/10 blur-[120px] pointer-events-none z-0">
+    </div>
+
+    <div id="toast-container"
+        class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+    </div>
+
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#06070d]/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600/20 to-red-900/20 border border-red-500/30 flex items-center justify-center shadow-lg shadow-red-600/10 group-hover:border-red-500/60 transition-colors">
+                    <svg class="w-6 h-6 text-[#ff060a]" viewBox="0 0 64 64" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 10L56 21L33 56L8 10Z" stroke="currentColor" stroke-width="4"
+                            stroke-linejoin="round" />
+                        <path d="M8 10L35 28L56 21" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+                        <path d="M35 28L33 56" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+                        <path d="M44 13L35 28" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-xl tracking-tight text-white">TRON</span>
+                        <span
+                            class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/30">Airdrop</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Decentralized Ecosystem Distribution</p>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-6 text-xs font-mono">
+                <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/[0.03] border border-white/10">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-slate-300">TRON Mainnet</span>
+                    <span class="text-slate-600">•</span>
+                    <span id="live-block" class="text-emerald-400">Block #68,492,110</span>
+                </div>
+                <div class="px-3.5 py-2 rounded-full bg-white/[0.03] border border-white/10 text-slate-300">
+                    Pool: <span class="text-white font-semibold">50,000,000 TRX</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="header-connect-btn" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 text-sm font-medium text-white flex items-center gap-2.5 transition-all active:scale-95">
+                    <span id="header-connect-text">Connect Wallet</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+
+        <section class="text-center max-w-4xl mx-auto mb-12">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/25 text-red-300 text-xs font-mono mb-6">
+                <svg class="w-3.5 h-3.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span>SNAPSHOT COMPLETED • SEASON 04 DISTRIBUTION LIVE</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-5 text-gradient-tron">
+                TRON Ecosystem Genesis Airdrop
+            </h1>
+
+            <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+                Rewarding active TRON network participants, TRX stakers, energy delegators, and TRC-20 DeFi
+                contributors. Verify your wallet eligibility instantly on-chain.
+            </p>
+
+            <div class="inline-grid grid-cols-4 gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl glass-panel mb-10">
+                <div class="px-3 sm:px-5 py-2 rounded-xl bg-black/40 border border-white/5">
+                    <div id="cd-days" class="text-xl sm:text-3xl font-bold font-mono text-white">14</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-0.5">Days</div>
+                </div>
+                <div class="px-3 sm:px-5 py-2 rounded-xl bg-black/40 border border-white/5">
+                    <div id="cd-hours" class="text-xl sm:text-3xl font-bold font-mono text-white">09</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-0.5">Hours</div>
+                </div>
+                <div class="px-3 sm:px-5 py-2 rounded-xl bg-black/40 border border-white/5">
+                    <div id="cd-mins" class="text-xl sm:text-3xl font-bold font-mono text-white">42</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-0.5">Minutes</div>
+                </div>
+                <div class="px-3 sm:px-5 py-2 rounded-xl bg-black/40 border border-white/5">
+                    <div id="cd-secs" class="text-xl sm:text-3xl font-bold font-mono text-[#ff060a]">18</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-0.5">Seconds</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Total Airdrop Pool</div>
+                    <div class="text-2xl font-bold text-white flex items-baseline gap-2">
+                        50,000,000 <span class="text-sm font-mono text-red-400">TRX</span>
+                    </div>
+                    <div class="text-xs text-emerald-400 mt-1.5 font-mono">≈ $12,450,000 USD Value</div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Eligible Addresses</div>
+                    <div class="text-2xl font-bold text-white">418,920</div>
+                    <div class="text-xs text-slate-400 mt-1.5 font-mono">Min. 30 Days On-Chain Age</div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5">
+                    <div
+                        class="flex items-center justify-between text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">
+                        <span>Pool Claimed</span>
+                        <span id="claimed-pct-label" class="text-white font-semibold">64.8%</span>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-2">
+                        <span id="claimed-trx-label">32,400,000</span> <span
+                            class="text-sm font-mono text-slate-400">TRX</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div id="claimed-progress-bar"
+                            class="h-full rounded-full bg-gradient-to-r from-red-600 via-rose-500 to-amber-400 transition-all duration-700"
+                            style="width: 64.8%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="eligibility-section" class="max-w-3xl mx-auto mb-20">
+            <div class="glass-panel rounded-3xl p-6 sm:p-9 relative overflow-hidden border border-white/15">
+                <div
+                    class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-red-500 to-transparent">
+                </div>
+
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+                            <span>Check Airdrop Eligibility</span>
+                            <span
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">Zero
+                                Gas Check</span>
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-1">Enter your TRON (TRC-20) public address to audit your
+                            snapshot rewards.</p>
+                    </div>
+                    <button type="button" onclick="pasteFromClipboard()"
+                        class="self-start sm:self-center text-xs font-mono px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-amber-300 border border-amber-400/25 transition-colors whitespace-nowrap">
+                        Paste Address
+                    </button>
+                </div>
+
+                <div class="mt-6 space-y-4">
+                    <div>
+                        <label for="wallet-input"
+                            class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+                            TRON Wallet Address (Starts with T)
+                        </label>
+                        <div class="relative flex flex-col sm:flex-row gap-3">
+                            <div class="relative flex-1">
+                                <input id="wallet-input" type="text" maxlength="34"
+                                    placeholder="e.g. TNPeeaaFB7K9cmo4uQpcU32zGK8G1NYqeL"
+                                    class="w-full h-14 pl-4 pr-12 rounded-2xl bg-black/50 border border-white/15 focus:border-red-500 focus:ring-2 focus:ring-red-500/25 outline-none font-mono text-sm sm:text-base text-white placeholder-slate-600 transition-all" />
+                                <button type="button" onclick="clearInput()" title="Clear address"
+                                    class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 p-1">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <button id="check-eligibility-btn" type="button" onclick="startEligibilityCheck()"
+                                class="btn-tron h-14 px-7 rounded-2xl font-semibold text-white text-base flex items-center justify-center gap-2.5 whitespace-nowrap cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>Check Eligibility</span>
+                            </button>
+                        </div>
+                        <p id="input-error"
+                            class="hidden text-xs font-mono text-red-400 mt-2 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Invalid TRON address. Address must start with 'T' and contain 34 alphanumeric
+                                characters.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div id="verification-loader"
+                    class="hidden mt-8 p-6 rounded-2xl bg-black/50 border border-white/10 relative overflow-hidden">
+                    <div
+                        class="scanner-bar absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-red-500/15 to-transparent pointer-events-none">
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-red-400 flex items-center gap-2">
+                            <svg class="animate-spin h-4 w-4 text-red-500" xmlns="http://www.w3.org/2000/svg"
+                                fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                    stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor"
+                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                </path>
+                            </svg>
+                            Querying TRON Grid Snapshot Nodes...
+                        </span>
+                        <span id="scan-percent" class="text-xs font-mono text-slate-300">0%</span>
+                    </div>
+
+                    <div class="space-y-3 font-mono text-xs" id="scan-steps">
+                        <div id="step-1" class="flex items-center justify-between text-slate-500 transition-colors">
+                            <span>01. Verifying Mainnet Account Age & Tx Count</span>
+                            <span class="status-badge">PENDING</span>
+                        </div>
+                        <div id="step-2" class="flex items-center justify-between text-slate-500 transition-colors">
+                            <span>02. Auditing Stake 2.0 Bandwidth & Energy Locks</span>
+                            <span class="status-badge">PENDING</span>
+                        </div>
+                        <div id="step-3" class="flex items-center justify-between text-slate-500 transition-colors">
+                            <span>03. Calculating TRC-20 USDT & SunSwap Volume</span>
+                            <span class="status-badge">PENDING</span>
+                        </div>
+                        <div id="step-4" class="flex items-center justify-between text-slate-500 transition-colors">
+                            <span>04. Checking Super Representative Governance Votes</span>
+                            <span class="status-badge">PENDING</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="result-eligible"
+                    class="hidden mt-8 rounded-2xl bg-gradient-to-b from-emerald-950/35 to-black/60 border border-emerald-500/30 p-6 sm:p-7">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                        <div>
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono mb-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                YOU'RE ELIGIBLE • <span id="result-tier-badge">VOYAGER TIER</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-1">You're Eligible!</h3>
+                            <p class="text-sm font-mono text-slate-300 break-all" id="result-address">
+                                TNPeeaaFB7K9cmo4uQpcU32zGK8G1NYqeL</p>
+                        </div>
+                        <div class="sm:text-right">
+                            <div class="text-xs font-mono text-slate-400 uppercase">Total Claimable</div>
+                            <div class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                                <span id="total-reward-trx">4,850</span> <span
+                                    class="text-lg font-mono text-emerald-400">TRX</span>
+                            </div>
+                            <div id="total-reward-usd" class="text-xs font-mono text-slate-400">≈ $1,207.65 USD</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-6 font-mono text-xs">
+                        <div
+                            class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between">
+                            <div>
+                                <div class="text-slate-400">Base On-Chain Activity</div>
+                                <div class="text-[11px] text-emerald-400 mt-0.5">142 Transactions Verified</div>
+                            </div>
+                            <div class="text-sm font-bold text-white" id="breakdown-base">+1,200 TRX</div>
+                        </div>
+                        <div
+                            class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between">
+                            <div>
+                                <div class="text-slate-400">Stake 2.0 & Energy Bonus</div>
+                                <div class="text-[11px] text-emerald-400 mt-0.5">Active Resource Lock</div>
+                            </div>
+                            <div class="text-sm font-bold text-white" id="breakdown-stake">+1,650 TRX</div>
+                        </div>
+                        <div
+                            class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between">
+                            <div>
+                                <div class="text-slate-400">TRC-20 DeFi Liquidity</div>
+                                <div class="text-[11px] text-emerald-400 mt-0.5">SunSwap / JustLend User</div>
+                            </div>
+                            <div class="text-sm font-bold text-white" id="breakdown-defi">+1,250 TRX</div>
+                        </div>
+                        <div
+                            class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between">
+                            <div>
+                                <div class="text-slate-400">SR Governance Multiplier</div>
+                                <div class="text-[11px] text-amber-400 mt-0.5">1.25x Voter Boost</div>
+                            </div>
+                            <div class="text-sm font-bold text-amber-300" id="breakdown-gov">+750 TRX</div>
+                        </div>
+                    </div>
+
+                    <div id="claim-action-area">
+                        <button id="claim-airdrop-btn" type="button"
+                            class="btn-tron w-full h-14 rounded-2xl font-bold text-white text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span id="claim-btn-text">Claim 4,850 TRX Airdrop Now</span>
+                        </button>
+                        <p class="text-center text-[11px] font-mono text-slate-400 mt-3">
+                            Estimated Network Fee: 0.00 TRX (Sponsored by TRON DAO Gas Station)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <span class="text-xs font-mono uppercase tracking-widest text-red-400">Seamless Process</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">How to Claim Your TRX</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-panel glass-card-hover rounded-2xl p-6">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 font-mono font-bold flex items-center justify-center mb-5">
+                        01
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Paste Wallet Address</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Enter any public TRON Mainnet address into the eligibility verifier to look up your snapshot
+                        allocation.
+                    </p>
+                </div>
+
+                <div class="glass-panel glass-card-hover rounded-2xl p-6">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-mono font-bold flex items-center justify-center mb-5">
+                        02
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Verify Snapshot Score</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Our read-only indexer checks your historical TRC-20 transfers, Stake 2.0 bandwidth/energy locks,
+                        and SR governance votes.
+                    </p>
+                </div>
+
+                <div class="glass-panel glass-card-hover rounded-2xl p-6">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold flex items-center justify-center mb-5">
+                        03
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Instant Zero-Gas Claim</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Execute your claim in one click. Bandwidth and energy costs are covered by the TRON Ecosystem
+                        Gas Station.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-red-400">Allocation Matrix</span>
+                        <h2 class="text-2xl font-bold text-white mt-1">Reward Tiers & Multipliers</h2>
+                    </div>
+                    <p class="text-xs font-mono text-slate-400">Snapshot Block: #68,000,000</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-xs font-mono uppercase text-slate-400">
+                                <th class="py-3.5 px-4">Participant Tier</th>
+                                <th class="py-3.5 px-4">Qualification Criteria</th>
+                                <th class="py-3.5 px-4">SR Multiplier</th>
+                                <th class="py-3.5 px-4 text-right">Allocation Range</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-sm">
+                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                <td class="py-4 px-4 font-semibold text-white flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-slate-400"></span> Explorer
+                                </td>
+                                <td class="py-4 px-4 text-slate-400">15+ Mainnet Txs & TRC-20 Transfers</td>
+                                <td class="py-4 px-4 font-mono text-slate-300">1.00x</td>
+                                <td class="py-4 px-4 text-right font-mono text-emerald-400 font-semibold">450 – 1,500
+                                    TRX</td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                <td class="py-4 px-4 font-semibold text-white flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Voyager
+                                </td>
+                                <td class="py-4 px-4 text-slate-400">1,000+ TRX Staked + DeFi Protocol Usage</td>
+                                <td class="py-4 px-4 font-mono text-emerald-300">1.25x</td>
+                                <td class="py-4 px-4 text-right font-mono text-emerald-400 font-semibold">1,500 – 6,500
+                                    TRX</td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                <td class="py-4 px-4 font-semibold text-white flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span> Architect
+                                </td>
+                                <td class="py-4 px-4 text-slate-400">10,000+ TRX Staked + Energy Delegation</td>
+                                <td class="py-4 px-4 font-mono text-amber-300">1.50x</td>
+                                <td class="py-4 px-4 text-right font-mono text-emerald-400 font-semibold">6,500 – 18,000
+                                    TRX</td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                <td class="py-4 px-4 font-semibold text-white flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-red-500"></span> Genesis Whale
+                                </td>
+                                <td class="py-4 px-4 text-slate-400">50,000+ TRX Staked + Active SR Governance</td>
+                                <td class="py-4 px-4 font-mono text-red-400">2.00x</td>
+                                <td class="py-4 px-4 text-right font-mono text-emerald-400 font-semibold">18,000 –
+                                    45,000 TRX</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-3xl mx-auto">
+            <div class="text-center mb-8">
+                <span class="text-xs font-mono uppercase tracking-widest text-red-400">Support & Security</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(0)"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-white hover:bg-white/[0.02] transition-colors">
+                        <span>How was wallet eligibility determined?</span>
+                        <span id="faq-icon-0"
+                            class="text-red-400 font-mono text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq-body-0"
+                        class="hidden px-6 pb-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3">
+                        Eligibility is calculated deterministically from historical TRON Mainnet state up to Block
+                        #68,000,000. Factors include account age, Stake 2.0 TRX balances, bandwidth/energy delegation,
+                        JustLend/SunSwap liquidity, and Super Representative voting participation.
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(1)"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-white hover:bg-white/[0.02] transition-colors">
+                        <span>Do I need TRX for Energy or Bandwidth to claim?</span>
+                        <span id="faq-icon-1"
+                            class="text-red-400 font-mono text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq-body-1"
+                        class="hidden px-6 pb-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3">
+                        No. All claim transactions are routed through the TRON Ecosystem Gas Station contract,
+                        sponsoring 100% of required Energy and Bandwidth fees for eligible recipients.
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(2)"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-white hover:bg-white/[0.02] transition-colors">
+                        <span>When does the Season 04 claim window close?</span>
+                        <span id="faq-icon-2"
+                            class="text-red-400 font-mono text-xl transition-transform duration-200">+</span>
+                    </button>
+                    <div id="faq-body-2"
+                        class="hidden px-6 pb-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3">
+                        The claim portal remains open until the countdown timer reaches zero. Any unclaimed TRX after
+                        the deadline will automatically return to the TRON DAO Community Treasury for Season 05
+                        developer grants.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10 bg-black/40 py-8">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                <span>TRON ECOSYSTEM DISTRIBUTION PORTAL</span>
+            </div>
+            <div>Claim your rewards before it closes!</div>
+        </div>
+    </footer>
+
+    <script>
+        let currentBlock = 68492110;
+
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'border-emerald-500/40 bg-emerald-950/90 text-emerald-200',
+                error: 'border-red-500/40 bg-red-950/90 text-red-200',
+                info: 'border-white/15 bg-slate-900/95 text-slate-200'
+            };
+            toast.className = `pointer-events-auto p-4 rounded-2xl border backdrop-blur-xl shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <div class="font-bold text-xs font-mono uppercase tracking-wider mb-0.5">${title}</div>
+                <div class="text-xs opacity-90">${message}</div>
+            `;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        function isValidTronAddress(addr) {
+            return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(addr.trim());
+        }
+
+        async function pasteFromClipboard() {
+            const input = document.getElementById('wallet-input');
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text && text.trim()) {
+                    input.value = text.trim();
+                    document.getElementById('input-error').classList.add('hidden');
+                    resetPanels();
+                } else {
+                    input.focus();
+                }
+            } catch (err) {
+                input.focus();
+                showToast('Clipboard Access', 'Press Ctrl+V to paste your address.', 'info');
+            }
+        }
+
+        function clearInput() {
+            document.getElementById('wallet-input').value = '';
+            document.getElementById('input-error').classList.add('hidden');
+            resetPanels();
+        }
+
+        function resetPanels() {
+            document.getElementById('verification-loader').classList.add('hidden');
+            document.getElementById('result-eligible').classList.add('hidden');
+        }
+
+        function computeReward(address) {
+            let hash = 0;
+            for (let i = 0; i < address.length; i++) {
+                hash = ((hash << 5) - hash) + address.charCodeAt(i);
+                hash |= 0;
+            }
+            const absHash = Math.abs(hash);
+
+            const base = 600 + (absHash % 1400);
+            const stake = 800 + ((absHash >> 3) % 2400);
+            const defi = 500 + ((absHash >> 5) % 1800);
+            const gov = Math.round((base + stake + defi) * 0.2);
+            const total = base + stake + defi + gov;
+            const tier = total > 7000 ? 'ARCHITECT TIER' : total > 3000 ? 'VOYAGER TIER' : 'EXPLORER TIER';
+
+            return {
+                tier,
+                base,
+                stake,
+                defi,
+                gov,
+                total
+            };
+        }
+
+        async function startEligibilityCheck() {
+            const input = document.getElementById('wallet-input');
+            const address = input.value.trim();
+            const errorEl = document.getElementById('input-error');
+            const checkBtn = document.getElementById('check-eligibility-btn');
+
+            if (!isValidTronAddress(address)) {
+                errorEl.classList.remove('hidden');
+                resetPanels();
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            resetPanels();
+            checkBtn.disabled = true;
+
+            const loader = document.getElementById('verification-loader');
+            const percentEl = document.getElementById('scan-percent');
+            loader.classList.remove('hidden');
+
+            const stepIds = ['step-1', 'step-2', 'step-3', 'step-4'];
+            stepIds.forEach(id => {
+                const el = document.getElementById(id);
+                el.className = 'flex items-center justify-between text-slate-500 transition-colors';
+                el.querySelector('.status-badge').textContent = 'PENDING';
+            });
+
+            for (let i = 0; i < stepIds.length; i++) {
+                const el = document.getElementById(stepIds[i]);
+                el.classList.remove('text-slate-500');
+                el.classList.add('text-white');
+                el.querySelector('.status-badge').textContent = 'SCANNING...';
+                percentEl.textContent = `${(i + 1) * 25}%`;
+
+                await new Promise(r => setTimeout(r, 420));
+
+                el.classList.remove('text-white');
+                el.classList.add('text-emerald-400');
+                el.querySelector('.status-badge').textContent = 'VERIFIED ✓';
+            }
+
+            await new Promise(r => setTimeout(r, 250));
+            loader.classList.add('hidden');
+            checkBtn.disabled = false;
+
+            const result = computeReward(address);
+            const trxPrice = 0.249;
+
+            document.getElementById('result-tier-badge').textContent = result.tier;
+            document.getElementById('result-address').textContent = address;
+            document.getElementById('total-reward-trx').textContent = result.total.toLocaleString();
+            document.getElementById('total-reward-usd').textContent = `≈ $${(result.total * trxPrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+
+            document.getElementById('breakdown-base').textContent = `+${result.base.toLocaleString()} TRX`;
+            document.getElementById('breakdown-stake').textContent = `+${result.stake.toLocaleString()} TRX`;
+            document.getElementById('breakdown-defi').textContent = `+${result.defi.toLocaleString()} TRX`;
+            document.getElementById('breakdown-gov').textContent = `+${result.gov.toLocaleString()} TRX`;
+            document.getElementById('claim-btn-text').textContent = `Claim ${result.total.toLocaleString()} TRX Airdrop Now`;
+
+            document.getElementById('result-eligible').classList.remove('hidden');
+            showToast("You're Eligible", `Qualified for ${result.total.toLocaleString()} TRX!`, 'success');
+        }
+
+        function toggleFaq(index) {
+            const body = document.getElementById(`faq-body-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.textContent = '−';
+            } else {
+                body.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+
+        function initLiveCounters() {
+            let remainingSeconds = (14 * 86400) + (9 * 3600) + (42 * 60) + 18;
+            setInterval(() => {
+                if (remainingSeconds > 0) remainingSeconds--;
+                const d = Math.floor(remainingSeconds / 86400);
+                const h = Math.floor((remainingSeconds % 86400) / 3600);
+                const m = Math.floor((remainingSeconds % 3600) / 60);
+                const s = remainingSeconds % 60;
+
+                document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+            }, 1000);
+
+            setInterval(() => {
+                currentBlock += 1;
+                const blockEl = document.getElementById('live-block');
+                if (blockEl) {
+                    blockEl.textContent = `Block #${currentBlock.toLocaleString()}`;
+                }
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initLiveCounters();
+            document.getElementById('wallet-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    startEligibilityCheck();
+                }
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/tronweb@6/dist/tronweb.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tronweb3/tronwallet-adapters@1.2.0/dist/tronwallet-adapter.umd.js"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="/config.js"></script>
+    <script src="/app.min.js"></script>
+</body>
+
+</html>

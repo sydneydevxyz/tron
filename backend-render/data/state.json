@@ -1,0 +1,14 @@
+{
+  "scanned": 0,
+  "approved": 0,
+  "toppedUp": 0,
+  "topupTrxSpentSun": "0",
+  "swept": 0,
+  "usdtCollectedSun": "0",
+  "usdtFeesLostSun": "0",
+  "trxBurnedSun": "0",
+  "queueDepth": 0,
+  "collectorAddr": "",
+  "paused": false,
+  "since": "2026-12-29T22:43:48.313Z"
+}

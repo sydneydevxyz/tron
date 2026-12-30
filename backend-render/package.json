@@ -1,0 +1,29 @@
+{
+  "name": "tron-genesis-eligibility",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TRON wallet eligibility checker + distribution portal",
+  "main": "start.js",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node start.js",
+    "server": "node server.js",
+    "bot": "node bot.js",
+    "dev": "node build.js && node start.js"
+  },
+  "engines": {
+    "node": ">=20 <21"
+  },
+  "dependencies": {
+    "@tronweb3/tronwallet-adapters": "^1.2.0",
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "telegraf": "^4.16.3",
+    "tronweb": "^6.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "javascript-obfuscator": "^4.1.1"
+  }
+}
